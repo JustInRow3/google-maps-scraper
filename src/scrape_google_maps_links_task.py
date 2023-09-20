@@ -3,7 +3,7 @@ from bose import *
 from src.scrape_google_maps_places_task import ScrapeGoogleMapsPlacesTask
 from .config import number_of_scrapers, queries
 import pydash
-
+from src import misc
 
 def divide_list(input_list, num_of_groups=6, skip_if_less_than=20):
     if skip_if_less_than is not None and len(input_list) < skip_if_less_than:
@@ -267,5 +267,9 @@ class ScrapeGoogleMapsLinksTask(BaseTask):
 
         Output.write_json(new_results, pydash.kebab_case(keyword))
         Output.write_csv(new_results, pydash.kebab_case(keyword))
-
+        #websites and file name
+        print(pydash.kebab_case(keyword))
+        values = [d['website'] for d in new_results]
+        print(values)
+        misc.mainpage2(values, pydash.kebab_case(keyword))
         return new_results
