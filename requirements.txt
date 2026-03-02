@@ -5,5 +5,5 @@ pydash
 ratelimit
 retrying
 beautifulsoup4
-gender-guesser
 langdetect
+

@@ -265,11 +265,12 @@ class ScrapeGoogleMapsLinksTask(BaseTask):
         print(
             f'Filtered {len(new_results)} links from {len(fetched_results)}.')
 
-        Output.write_json(new_results, pydash.kebab_case(keyword))
+        #Output.write_json(new_results, pydash.kebab_case(keyword))
         Output.write_csv(new_results, pydash.kebab_case(keyword))
         #websites and file name
-        print(pydash.kebab_case(keyword))
+        #print(pydash.kebab_case(keyword))
         values = [d['website'] for d in new_results]
-        print(values)
+        #print(values)
         misc.mainpage2(values, pydash.kebab_case(keyword))
+
         return new_results
